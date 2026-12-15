@@ -17,6 +17,38 @@
                 <a class="nav-link" href="{% url 'mascota_create' %}">Nueva Mascota</a>
             </div>
         </div>
+
+        <div class="d-flex align-items-center ms-auto">
+      {% if user.is_authenticated %}
+        <span class="navbar-text text-light me-3">Hola, {{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar sesión</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">Iniciar sesión</a>
+      {% endif %}
+    </div>
+
+
+    <div class="navbar-nav">
+  {% if user.is_authenticated %}
+    {% if perms.Vet_app.view_usuario %}
+      <a class="nav-link" href="{% url 'usuario_list' %}">Usuarios</a>
+    {% endif %}
+    {% if perms.Vet_app.view_mascota %}
+      <a class="nav-link" href="{% url 'mascota_list' %}">Mascotas</a>
+    {% endif %}
+    {% if perms.Vet_app.add_usuario %}
+      <a class="nav-link" href="{% url 'usuario_create' %}">Nuevo Usuario</a>
+    {% endif %}
+    {% if perms.Vet_app.add_mascota %}
+      <a class="nav-link" href="{% url 'mascota_create' %}">Nueva Mascota</a>
+    {% endif %}
+  {% endif %}
+</div>
+
+
     </nav>
 
     <main class="container mb-5">

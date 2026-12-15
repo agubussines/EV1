@@ -5,8 +5,6 @@ CREATE DATABASE IF NOT EXISTS veterinaria_db
 USE veterinaria_db;
 
 
-
-
 CREATE USER IF NOT EXISTS 'vet_user'@'localhost' IDENTIFIED BY 'VetPassword123!';
 
 GRANT ALL PRIVILEGES ON veterinaria_db.* TO 'vet_user'@'localhost';

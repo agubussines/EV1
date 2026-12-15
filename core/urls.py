@@ -17,9 +17,48 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from Vet_app import views
+from django.contrib.auth import views as auth_views
+from rest_framework.routers import DefaultRouter
+from django.urls import include, path, re_path
+from drf_yasg import openapi
+from drf_yasg.views import get_schema_view
+from rest_framework import permissions
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.landing_page, name='landing'),
     path('Vet_app/', include('Vet_app.urls')),
 ]
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.landing_page, name='landing_page'),
+    path('accounts/login/', auth_views.LoginView.as_view(template_name='Registro/login.html'), name='login'),
+    path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('Vet_app/', include('Vet_app.urls')),
+]
+
+
+schema_view = get_schema_view(
+    openapi.Info(
+        title="VetApp API",
+        default_version='v1',
+        description="Documentación interactiva de la API REST de la clínica veterinaria",
+    ),
+    public=True,
+    permission_classes=(permissions.AllowAny,),
+)
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.landing_page, name='landing_page'),
+    path('accounts/login/', auth_views.LoginView.as_view(template_name='Registro/login.html'), name='login'),
+    path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('Vet_app/', include('Vet_app.urls')),
+
+    # Swagger y ReDoc con drf-yasg
+    re_path(r'^swagger(?P<format>\.json|\.yaml)$', schema_view.without_ui(cache_timeout=0), name='schema-json'),
+    path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+    path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
+]
+    
